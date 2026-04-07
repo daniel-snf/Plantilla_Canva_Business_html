@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Model Canvas - Kaimind</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --kaimind-green: #00b482;
+            --border-color: #374151; /* gray-700 */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+            color: #374151;
+            overflow-y: auto; 
+        }
+
+        /* Configuracion estricta para A4 Horizontal (Landscape) al imprimir */
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+
+        #pages-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Página A4 Horizontal */
+        .page {
+            width: 297mm;
+            height: 210mm;
+            background-color: white;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            padding: 15mm; 
+            box-sizing: border-box;
+            overflow: hidden; 
+        }
+
+        .page-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Estilos de inputs generales de la cabecera */
+        input.clean-input {
+            background-color: transparent;
+            border: 1px solid transparent;
+            border-bottom: 1px dashed #9ca3af;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+            padding: 2px 4px;
+            transition: all 0.2s;
+            border-radius: 0;
+        }
+
+        input.clean-input:hover {
+            background-color: rgba(243, 244, 246, 0.5);
+            border-bottom-color: var(--kaimind-green);
+        }
+
+        input.clean-input:focus {
+            background-color: white;
+            border: 1px solid var(--kaimind-green);
+            border-radius: 4px;
+            box-shadow: 0 0 0 2px rgba(0, 180, 130, 0.2);
+        }
+
+        /* Estilos del Grid del Canvas */
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: 1fr 1fr 0.8fr;
+            flex: 1;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .canvas-block {
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+        }
+
+        .canvas-block header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .canvas-block h2 {
+            font-size: 0.75rem; /* text-xs */
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--border-color);
+        }
+
+        .canvas-block .guidance {
+            font-size: 0.65rem;
+            color: #6b7280;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .canvas-textarea {
+            flex: 1;
+            width: 100%;
+            resize: none;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 0.8rem;
+            color: #1f2937;
+            background: transparent;
+            line-height: 1.4;
+        }
+
+        .canvas-textarea:focus {
+            background-color: #f9fafb; /* gray-50 */
+            border-radius: 4px;
+        }
+        
+        /* Personalizar scrollbar de los textareas para que no se vea feo */
+        .canvas-textarea::-webkit-scrollbar {
+            width: 4px;
+        }
+        .canvas-textarea::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .canvas-textarea::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        /* Botones flotantes laterales */
+        .floating-controls {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .floating-controls button {
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        
+        .floating-controls button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Ajustes específicos para impresión */
+        @media print {
+            body {
+                background-color: transparent;
+                padding: 0;
+                margin: 0;
+                overflow: visible;
+            }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                page-break-after: always;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .canvas-textarea {
+                overflow: hidden; /* Ocultar scrollbars en PDF */
+            }
+            .canvas-textarea:focus {
+                background-color: transparent;
+            }
+            input.clean-input {
+                border-bottom: none !important;
+                background-color: transparent !important;
+            }
+            .canvas-grid {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Controles Flotantes Globales -->
+    <div class="floating-controls no-print">
+        <button onclick="window.print()" class="bg-gray-800 text-white p-3 rounded-xl hover:bg-black flex flex-col items-center gap-1" title="Imprimir / Guardar como PDF">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.728 6.75H17.27m-10.54 0A2.25 2.25 0 0 1 8.98 4.5h6.04a2.25 2.25 0 0 1 2.25 2.25m-10.54 0v10.5m10.54-10.5v10.5m-10.54 0a2.25 2.25 0 0 0 2.25 2.25h6.04a2.25 2.25 0 0 0 2.25-2.25m-10.54 0H17.27m-10.54 0A2.25 2.25 0 0 1 4.5 15V9a2.25 2.25 0 0 1 2.25-2.25h10.5A2.25 2.25 0 0 1 19.5 9v6a2.25 2.25 0 0 1-2.25 2.25M6.728 17.25h10.54M12 11.25v3.75m0-3.75-2.25 2.25m2.25-2.25 2.25 2.25" />
+            </svg>
+            <span class="text-xs font-semibold mt-1">Imprimir</span>
+        </button>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <div id="pages-container">
+        
+        <div class="page" id="page-1">
+            <div class="page-content">
+                
+                <!-- Encabezado del Canvas -->
+                <div class="mb-4 flex justify-between items-start">
+                    <div>
+                        <h1 class="text-3xl font-extrabold uppercase tracking-widest text-[#00b482]">BUSINESS MODEL CANVAS</h1>
+                        <p class="text-xs text-gray-500 font-semibold mt-1 tracking-wider">MARCO DE INNOVACIÓN ESTRATÉGICA</p>
+                    </div>
+                    
+                    <div class="flex gap-6 w-[55%]">
+                        <div class="flex flex-col w-full gap-2">
+                            <div class="flex items-center">
+                                <label class="text-xs font-bold text-gray-700 w-24 tracking-wide uppercase">Proyecto:</label>
+                                <input type="text" class="clean-input flex-1 font-semibold text-gray-800" placeholder="Nombre de la idea o startup">
+                            </div>
+                            <div class="flex items-center">
+                                <label class="text-xs font-bold text-gray-700 w-24 tracking-wide uppercase">Diseñado por:</label>
+                                <input type="text" class="clean-input flex-1 text-gray-800" placeholder="Tu nombre / Equipo">
+                            </div>
+                        </div>
+                        <div class="flex flex-col w-2/3 gap-2">
+                            <div class="flex items-center">
+                                <label class="text-xs font-bold text-gray-700 w-16 tracking-wide uppercase">Fecha:</label>
+                                <input type="date" id="fecha-creacion" class="clean-input flex-1 text-gray-800 cursor-pointer font-mono text-sm">
+                            </div>
+                            <div class="flex items-center">
+                                <label class="text-xs font-bold text-gray-700 w-16 tracking-wide uppercase">Versión:</label>
+                                <input type="text" class="clean-input flex-1 text-gray-800 font-mono text-sm" value="v1.0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EL LIENZO (GRID) -->
+                <div class="canvas-grid">
+                    
+                    <!-- 1. Asociaciones Clave -->
+                    <div class="canvas-block col-span-2 row-span-2 border-r-2 border-b-2 border-gray-700">
+                        <header>
+                            <span class="text-lg">🤝</span>
+                            <h2>Asociaciones Clave</h2>
+                        </header>
+                        <p class="guidance">¿Quiénes son nuestros socios y proveedores clave? ¿Qué recursos adquirimos de ellos?</p>
+                        <textarea class="canvas-textarea" placeholder="- Socio 1&#10;- Proveedor estratégico&#10;- Alianzas clave"></textarea>
+                    </div>
+
+                    <!-- 2. Actividades Clave -->
+                    <div class="canvas-block col-span-2 row-span-1 border-r-2 border-b-2 border-gray-700">
+                        <header>
+                            <span class="text-lg">⚙️</span>
+                            <h2>Actividades Clave</h2>
+                        </header>
+                        <p class="guidance">¿Qué actividades requiere nuestra propuesta de valor y canales?</p>
+                        <textarea class="canvas-textarea" placeholder="- Desarrollo de software&#10;- Marketing&#10;- Logística"></textarea>
+                    </div>
+
+                    <!-- 4. Propuesta de Valor -->
+                    <div class="canvas-block col-span-2 row-span-2 border-r-2 border-b-2 border-gray-700 bg-gray-50/50">
+                        <header>
+                            <span class="text-lg">🎁</span>
+                            <h2 style="color: var(--kaimind-green);">Propuesta de Valor</h2>
+                        </header>
+                        <p class="guidance">¿Qué valor entregamos al cliente? ¿Qué problema ayudamos a resolver?</p>
+                        <textarea class="canvas-textarea" placeholder="- Reducción de tiempos&#10;- Diseño exclusivo&#10;- Accesibilidad"></textarea>
+                    </div>
+
+                    <!-- 5. Relaciones con Clientes -->
+                    <div class="canvas-block col-span-2 row-span-1 border-r-2 border-b-2 border-gray-700">
+                        <header>
+                            <span class="text-lg">❤️</span>
+                            <h2>Relación con Clientes</h2>
+                        </header>
+                        <p class="guidance">¿Qué tipo de relación espera nuestro segmento de clientes?</p>
+                        <textarea class="canvas-textarea" placeholder="- Autoservicio&#10;- Asistencia personal&#10;- Comunidad"></textarea>
+                    </div>
+
+                    <!-- 7. Segmentos de Mercado -->
+                    <div class="canvas-block col-span-2 row-span-2 border-b-2 border-gray-700">
+                        <header>
+                            <span class="text-lg">👥</span>
+                            <h2>Segmentos de Mercado</h2>
+                        </header>
+                        <p class="guidance">¿Para quién creamos valor? ¿Quiénes son nuestros clientes más importantes?</p>
+                        <textarea class="canvas-textarea" placeholder="- Jóvenes de 18 a 25 años&#10;- Pymes tecnológicas&#10;- Mercado nicho"></textarea>
+                    </div>
+
+                    <!-- 3. Recursos Clave (Fila 2) -->
+                    <div class="canvas-block col-span-2 row-span-1 border-r-2 border-b-2 border-gray-700" style="grid-column: 3 / span 2; grid-row: 2 / span 1;">
+                        <header>
+                            <span class="text-lg">💎</span>
+                            <h2>Recursos Clave</h2>
+                        </header>
+                        <p class="guidance">¿Qué recursos clave requiere nuestra propuesta de valor?</p>
+                        <textarea class="canvas-textarea" placeholder="- Plataforma web&#10;- Capital semilla&#10;- Propiedad intelectual"></textarea>
+                    </div>
+
+                    <!-- 6. Canales (Fila 2) -->
+                    <div class="canvas-block col-span-2 row-span-1 border-r-2 border-b-2 border-gray-700" style="grid-column: 7 / span 2; grid-row: 2 / span 1;">
+                        <header>
+                            <span class="text-lg">🚚</span>
+                            <h2>Canales</h2>
+                        </header>
+                        <p class="guidance">¿A través de qué canales queremos llegar a nuestros clientes?</p>
+                        <textarea class="canvas-textarea" placeholder="- Redes sociales&#10;- Tienda física&#10;- B2B Directo"></textarea>
+                    </div>
+
+                    <!-- 8. Estructura de Costes (Fila 3) -->
+                    <div class="canvas-block col-span-5 row-span-1 border-r-2 border-gray-700" style="grid-column: 1 / span 5; grid-row: 3 / span 1;">
+                        <header>
+                            <span class="text-lg">💰</span>
+                            <h2>Estructura de Costes</h2>
+                        </header>
+                        <p class="guidance">¿Cuáles son los costes más importantes inherentes a nuestro modelo de negocio?</p>
+                        <textarea class="canvas-textarea" placeholder="- Mantenimiento de servidores&#10;- Nómina de empleados&#10;- Costes de adquisición de clientes (CAC)"></textarea>
+                    </div>
+
+                    <!-- 9. Fuentes de Ingresos (Fila 3) -->
+                    <div class="canvas-block col-span-5 row-span-1" style="grid-column: 6 / span 5; grid-row: 3 / span 1;">
+                        <header>
+                            <span class="text-lg">📈</span>
+                            <h2>Fuentes de Ingresos</h2>
+                        </header>
+                        <p class="guidance">¿Por qué valor están dispuestos a pagar nuestros clientes? ¿Cómo pagan actualmente?</p>
+                        <textarea class="canvas-textarea" placeholder="- Suscripción mensual (SaaS)&#10;- Pago único por producto&#10;- Modelo Freemium"></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Establecer la fecha de hoy automáticamente
+        document.addEventListener('DOMContentLoaded', () => {
+            const fechaInput = document.getElementById('fecha-creacion');
+            if(fechaInput) {
+                const today = new Date();
+                // Ajustar al timezone local para evitar desfases
+                const offset = today.getTimezoneOffset() * 60000;
+                const localISOTime = (new Date(today - offset)).toISOString().split('T')[0];
+                fechaInput.value = localISOTime;
+            }
+        });
+    </script>
+</body>
+</html>
